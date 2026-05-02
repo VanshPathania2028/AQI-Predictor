@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Index Dashboard</title>
+<link rel="stylesheet" href="styles-space.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                </svg>
+                <h1>Air Quality Index</h1>
+            </div>
+            <div class="status-indicator">
+                <span id="apiStatus" class="status-dot"></span>
+                <span id="apiStatusText">Checking API...</span>
+            </div>
+        </header>
+
+        <!-- Space Particles -->
+        <div id="particles-js" class="stars"></div>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <aside class="card control-panel">
+                <h2>🚀 Mission Control</h2>
+                <form id="predictForm" class="form">
+                    <div class="form-group">
+                        <label for="city">Target City</label>
+                        <input type="text" id="city" placeholder="Ahmedabad" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hour</label>
+                            <input type="range" id="hour" min="0" max="23" value="12">
+                            <span id="hourValue">12:00</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-launch">Launch Scan</button>
+                </form>
+            </aside>
+
+            <!-- Orbital Dashboard -->
+            <div class="orbital-dashboard">
+                <!-- Live Metrics -->
+                <section class="metrics-grid">
+                    <div class="metric-card" data-metric="aqi">
+                        <div class="metric-value" id="aqiValue">--</div>
+                        <div class="metric-label">Atmospheric Index</div>
+                    </div>
+                    <div class="metric-card" data-metric="confidence">
+                        <div class="metric-value" id="confidenceValue">--%</div>
+                        <div class="metric-label">Sensor Accuracy</div>
+                    </div>
+                    <div class="metric-card" data-metric="zone">
+                        <div class="metric-value" id="zoneValue">--</div>
+                        <div class="metric-label">Zone Type</div>
+                    </div>
+                </section>
+
+                <!-- Health Alert -->
+                <section class="card health-alert" id="healthAdvice">
+                    <h3>🛰️ Atmospheric Advisory</h3>
+                    <p>Enter target parameters to initiate orbital scan</p>
+                </section>
+
+                <!-- Mission Charts -->
+                <div class="charts-grid">
+                    <div class="card chart-container">
+                        <h4>🌌 Pollutant Radar</h4>
+                        <canvas id="pollutantRadar"></canvas>
+                    </div>
+                    <div class="card chart-container">
+                        <h4>📈 Orbital Trends</h4>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- City Rankings -->
+        <section class="card" id="cityRankingsTable" style="grid-column: 1 / -1; margin-top: 32px;">
+            <!-- Rankings populated by JS -->
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Live City Rankings</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Predicting...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

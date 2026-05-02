@@ -1,0 +1,25 @@
+# Air Quality Index Project Dependencies
+# Core
+pandas>=1.5.0
+numpy>=1.23.0
+scikit-learn>=1.2.0
+
+# ML Models - Gradient Boosting
+xgboost>=1.7.0
+lightgbm>=4.0.0
+
+# Backend
+fastapi>=0.95.0
+uvicorn>=0.22.0
+pydantic>=2.0.0
+
+# Data Processing
+scipy>=1.10.0
+
+# Visualization (optional for reports)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# For model persistence
+joblib>=1.2.0
+pickle-mixin>=0.0.3
